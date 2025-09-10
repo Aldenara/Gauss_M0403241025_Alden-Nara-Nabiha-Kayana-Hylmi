@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Me - Alden Nara</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #1a1b2e;
+            font-family: 'Poppins', sans-serif;
+            color: #E0E0E0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 50px;
+            border-radius: 40px;
+            position: relative;
+            background: #1a1b2e;
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 250%;
+            background: conic-gradient(
+                #BB86FC, #03DAC6, #764ba2, #2a2a72, #BB86FC
+            );
+            animation: spin-border 4s linear infinite;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: inherit;
+            background: #1a1b2e;
+        }
+
+        .container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 50px rgba(187, 134, 252, 0.3);
+        }
+
+        h1, .foto-profil, p, h2, hr, .skills, .social-links, .cta-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .foto-profil {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 5px solid #E0E0E0;
+        }
+        h1 {
+            color: #FF00FF;
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 3.5em;
+            font-weight: 700;
+            background: conic-gradient(#BB86FC, #03DAC6, #764ba2, #BB86FC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h2 {
+            color: #03DAC6;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 2em;
+        }
+        p {
+            color: #b0b0b0;
+            text-align: justify;
+            font-size: 1em;
+        }
+        strong {
+            color: #E0E0E0;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #333;
+            margin: 40px 0;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .skill-card {
+            background-color: #333;
+            color: #03DAC6;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            background-color: #03DAC6;
+            color: #1a1b2e;
+            transform: translateY(-3px);
+        }
+        .social-links {
+            text-align: center;
+            margin-top: 20px;
+            padding-bottom: 20px;
+        }
+        .social-links a {
+            color: #BB86FC;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            color: #ffffff;
+        }
+        .cta-container {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+        }
+        .cta-button {
+            background-color: #BB86FC;
+            color: #1a1b2e;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #03DAC6;
+            transform: translateY(-5px);
+        }
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        @keyframes spin-border {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span id="judul-ketik"></span></h1>
+        <img src="profile.jpg" alt="Foto Profil Alden" class="foto-profil">
+        <p style="text-align: center;">Calon programmer handal dari Ilmu Komputer IPB angkatan 61.</p>
+        <hr> 
+        
+        <h2 class="reveal">Biodata Diri</h2>
+        <p class="reveal"><strong>Nama Lengkap:</strong> Alden Nara Nabiha Kayana Hylmi</p>
+        <p class="reveal"><strong>NIM:</strong> M0403241025</p>
+        <p class="reveal"><strong>Program Studi:</strong> Ilmu Komputer</p>
+        <p class="reveal"><strong>Proxy:</strong> Gauss</p>
+
+        <h2 class="reveal">Minat</h2>
+        <div class="skills reveal">
+            <div class="skill-card">Web Development</div>
+            <div class="skill-card">Data Science</div>
+            <div class="skill-card">UI/UX Design</div>
+            <div class="skill-card">Game Development</div>
+        </div>
+
+        <h2 class="reveal">Sedikit Tentang Gua</h2>
+        <p class="reveal">Gua itu suka dengan teknologi, apapun yang bersangkutan dengan teknologi gua suka, tapi gua ga sejago itu untuk memahaminya dan itulah yang akhirnya membawa gua untuk masuk jurusan ilmu komputer. Hobi gua sering main game kaya FC 25, e-Football, Roblox dan lainnya. Gua juga kadang suka mengeksplorhal baru kaya coding gini, jujur masih awam banget jadi kadang kalo ada tugas malah kebablas karena keasikan sendiri. Funfact gua, dulu sering banget dikelilingin ibu-ibu kaena bulu mata gua lentik jadi itu menarik perhatian mereka, sampe sekarang itu juga yang menjadi keunikan yang gua punya.</p>
+        
+        <h2 class="reveal">Terhubung dengan Gua</h2>
+
+        <div class="social-links reveal">
+            <a href="https://www.instagram.com/aldenarnkh/" target="_blank">Instagram</a>
+            <a href="https://www.linkedin.com/in/alden-nara-0b2a36323/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Aldenara" target="_blank">GitHub</a>
+        </div>
+
+        <div class="cta-container">
+            <a href="mailto:aldenara9@gmail.com" class="cta-button">Hubungi Gue via Email</a>
+        </div>
+    </div> 
+
+    <script>
+        const target = document.getElementById('judul-ketik');
+        const teks = 'Perkenalkan, Gua Alden!';
+        let i = 0;
+        function KetikHuruf() {
+            if (i < teks.length) {
+                target.innerHTML += teks.charAt(i);
+                i++;
+                setTimeout(KetikHuruf, 150);
+            }
+        }
+        KetikHuruf();
+
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealElements);
+        revealElements();
+    </script>
+</body> 
+</html>
